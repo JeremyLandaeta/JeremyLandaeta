@@ -30,7 +30,6 @@ BG = "#000000"
 SURFACE = "#161616"
 HOVER = "#242424"
 LINE = "#353535"
-FRAME = "#5e594e"
 INK = "#ffffff"
 MUTED = "#b3b3b3"
 DIM = "#7a7a7a"
@@ -216,117 +215,6 @@ def resumen():
     write("resumen.svg", d.svg(W, H, "Resumen profesional de Jeremy Landaeta", desc, "\n".join(parts)))
 
 
-# ------------------------------------------------------------------ estados
-def chips():
-    for name, label, color, fill in (
-        ("en-produccion", "EN PRODUCCIÓN", ACCENT, "#1a0a02"),
-        ("backend-validado", "BACKEND VALIDADO", PAPER_INK, SURFACE),
-        ("en-pausa", "EN PAUSA", MUTED, SURFACE),
-        ("completado", "COMPLETADO", INK, SURFACE),
-        ("mockup", "MOCKUP", DIM, SURFACE),
-    ):
-        d = Doc()
-        size, h, px = 9, 24, 10
-        w = PRESS.width(label, size) + 2 * px
-        body = (
-            f'<rect x="1" y="1" width="{w - 2:.1f}" height="{h - 2}" fill="{fill}" stroke="{color}" stroke-width="2"/>'
-            + d.text(label, px, 16.5, size, color, font=PRESS)
-        )
-        write(f"estado/{name}.svg", d.svg(int(round(w)), h, label.capitalize(), f"Estado: {label.lower()}", body))
-
-
-# ------------------------------------------------------------------ stack (El taller)
-AREAS = [
-    ("IA e integraciones", ["DeepSeek", "Vercel AI Gateway", "WhatsApp Cloud API", "Odoo"], ["OpenAI", "Mercado Pago"]),
-    ("Frontend", ["React", "Next.js", "TypeScript"], ["MUI", "RTK Query", "Tailwind", "Framer Motion", "Ant Design"]),
-    ("Backend y datos", ["Laravel", "MySQL", "PostgreSQL", "Prisma"], ["Python", "FastAPI", "SQLite FTS5", "MongoDB", "Supabase", "Better Auth"]),
-    ("Herramientas y procesos", ["Git", "GitHub", "Vercel", "Scrum"], ["Docker", "ApiDOG", "Vitest", "ADRs", "Power BI"]),
-]
-EXPLORING = ["NestJS", "n8n", "Ollama", "Modelos locales"]
-
-
-def flow_chips(d, items, x0, y, max_x, size, h, px, gap, kind):
-    """Coloca chips en filas; devuelve (partes, y_final)."""
-    parts, x = [], x0
-    for label in items:
-        w = PIXELIFY.width(label, size) + 2 * px
-        if x + w > max_x and x > x0:
-            x, y = x0, y + h + gap
-        if kind == "core":
-            parts.append(
-                f'<rect x="{x + 1:g}" y="{y + 1:g}" width="{w - 2:g}" height="{h - 2}" fill="{BG}" stroke="{MUTED}" stroke-width="2"/>'
-                f'<rect x="{x + 2:g}" y="{y + h - 6:g}" width="{w - 4:g}" height="4" fill="{ACCENT}"/>'
-            )
-            parts.append(d.text(label, x + px, y + h / 2 + size * 0.3, size, INK))
-        elif kind == "also":
-            parts.append(
-                f'<rect x="{x + 1:g}" y="{y + 1:g}" width="{w - 2:g}" height="{h - 2}" fill="{SURFACE}" stroke="{LINE}" stroke-width="2"/>'
-            )
-            parts.append(d.text(label, x + px, y + h / 2 + size * 0.35, size, MUTED))
-        else:
-            parts.append(
-                f'<rect x="{x + 1:g}" y="{y + 1:g}" width="{w - 2:g}" height="{h - 2}" fill="none" stroke="{FRAME}" '
-                f'stroke-width="2" stroke-dasharray="6 4"/>'
-            )
-            parts.append(d.text(label, x + px, y + h / 2 + size * 0.35, size, MUTED))
-        x += w + gap
-    return parts, y + h
-
-
-def stack():
-    d = Doc()
-    W, gap, pad = 1000, 16, 22
-    cw = (W - gap) / 2
-    parts, row_bottom, y0 = [], 0, 0
-    for i, (name, core, also) in enumerate(AREAS):
-        col, row = i % 2, i // 2
-        x0 = col * (cw + gap)
-        if col == 0:
-            y0 = row_bottom + (gap if row else 0)
-        inner = []
-        inner.append(pixel_icon(x0 + pad, y0 + 26, 3))
-        inner.append(d.text(name, x0 + pad + 16, y0 + 40, 24, INK))
-        p, y = flow_chips(d, core, x0 + pad, y0 + 62, x0 + cw - pad, 19, 40, 14, 10, "core")
-        inner += p
-        p, y = flow_chips(d, also, x0 + pad, y + 12, x0 + cw - pad, 15, 30, 10, 8, "also")
-        inner += p
-        bottom = y + pad
-        if col == 0:
-            left_bottom, left_inner, left_x = bottom, inner, x0
-        else:
-            h = max(bottom, left_bottom) - y0
-            for bx, content in ((left_x, left_inner), (x0, inner)):
-                parts.append(f'<rect x="{bx + 1:g}" y="{y0 + 1:g}" width="{cw - 2:g}" height="{h - 2:g}" fill="{SURFACE}" stroke="{LINE}" stroke-width="2"/>')
-                parts += content
-            row_bottom = y0 + h
-    y = row_bottom + 34
-    parts.append(d.text("EN EXPLORACIÓN", 2, y, 10, MUTED, font=PRESS))
-    p, y = flow_chips(d, EXPLORING, 200, y - 21, W, 15, 30, 10, 8, "explore")
-    parts += p
-    H = int(y + 4)
-    desc = "El taller. " + " ".join(f"{n}: {', '.join(c)}; también {', '.join(a)}." for n, c, a in AREAS) + " En exploración: " + ", ".join(EXPLORING) + "."
-    write("stack.svg", d.svg(W, H, "El taller: stack tecnológico", desc, "\n".join(parts)))
-
-
-# ------------------------------------------------------------------ footer
-def footer():
-    d = Doc()
-    W, H = 1000, 260
-    img = webp_data(os.path.join(SRC, "moon-scene-selected.webp"), (0, 250, 1560, 656), (W, H), 80)
-    body = [
-        f'<rect width="{W}" height="{H}" fill="{BG}"/>',
-        f'<image href="{img}" width="{W}" height="{H}" preserveAspectRatio="none" style="image-rendering:pixelated"/>',
-        '<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".9"/>'
-        '<stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/>'
-        '<stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient>',
-        f'<rect width="{W}" height="{H}" fill="url(#v)"/>',
-        d.text("¿Trabajamos juntos?", W / 2, 46, 26, INK, anchor="middle"),
-        d.text("FORJADO EN SANTIAGO, CHILE", W / 2, H - 18, 10, MUTED, font=PRESS, anchor="middle"),
-    ]
-    desc = "¿Trabajamos juntos? Forjado en Santiago, Chile. Ilustración: un samurái junto a un farol mira la luna llena."
-    write("footer.svg", d.svg(W, H, "¿Trabajamos juntos?", desc, "\n".join(body)))
-
-
 # ------------------------------------------------------------------ capturas de proyectos
 SHOTS = {
     "transporte.jpg": "transporte-chat.jpg",
@@ -372,8 +260,5 @@ def ley_rep():
 if __name__ == "__main__":
     banner()
     resumen()
-    chips()
-    stack()
-    footer()
     shots()
     ley_rep()
