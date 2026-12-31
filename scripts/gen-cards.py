@@ -195,7 +195,7 @@ def resumen():
     tiles = [
         ("ROL", "Software Developer", "Frontend · Full Stack · IA aplicada", True),
         ("ACTUALMENTE", "GreenSoft, desde 2025", "Santiago, Chile", False),
-        ("EN PRODUCCIÓN", "2 asistentes con IA", "Ley REP · Transporte Autorizado", False),
+        ("EN PRODUCCIÓN", "4 asistentes con IA", "En WhatsApp y en la web", False),
     ]
     W, H, gap, pad = 1000, 150, 16, 24
     tw = (W - 2 * gap) / 3
@@ -330,7 +330,9 @@ def footer():
 # ------------------------------------------------------------------ capturas de proyectos
 SHOTS = {
     "transporte.jpg": "transporte-chat.jpg",
-    "restal.jpg": "restal-resumen-actual.png",
+    "ambientalia.jpg": "ambientalia-chat.jpg",
+    "greensoft.jpg": "greensoft-chat.jpg",
+    "restal.jpg": "restal-resumen.webp",
     "baoblue.jpg": "baoblue-hero.jpg",
 }
 

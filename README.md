@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/resumen.svg" alt="Rol: Software Developer, frontend, full stack e IA aplicada. Actualmente: GreenSoft desde 2025, Santiago, Chile. En producción: 2 asistentes con IA, Ley REP y Transporte Autorizado." width="100%" />
+  <img src="./assets/resumen.svg" alt="Rol: Software Developer, frontend, full stack e IA aplicada. Actualmente: GreenSoft desde 2025, Santiago, Chile. En producción: 4 asistentes con IA, en WhatsApp y en la web." width="100%" />
 </p>
 
 ## En producción
@@ -23,12 +23,22 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://jlandaeta.dev/es/proyectos/orbix"><img src="./assets/proyectos/ley-rep.svg" alt="Chat animado del Asistente Ley REP en WhatsApp" width="100%" /></a><br />
-      <a href="https://jlandaeta.dev/es/proyectos/orbix"><b>Asistente Ley REP</b></a> · IA en WhatsApp
+      <a href="https://jlandaeta.dev/es/proyectos/ley-rep"><img src="./assets/proyectos/ley-rep.svg" alt="Chat animado del Asistente Ley REP en WhatsApp" width="100%" /></a><br />
+      <a href="https://jlandaeta.dev/es/proyectos/ley-rep"><b>Asistente Ley REP</b></a> · IA en WhatsApp
     </td>
     <td width="50%" valign="top">
       <a href="https://jlandaeta.dev/es/proyectos/transporte-autorizado"><img src="./assets/proyectos/transporte.jpg" alt="Ventana del asistente de Transporte Autorizado" width="100%" /></a><br />
       <a href="https://jlandaeta.dev/es/proyectos/transporte-autorizado"><b>Asistente Transporte Autorizado</b></a> · IA en webchat
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://jlandaeta.dev/es/proyectos/ambientalia"><img src="./assets/proyectos/ambientalia.jpg" alt="Respuesta con fuentes del asistente de Ambientalia" width="100%" /></a><br />
+      <a href="https://jlandaeta.dev/es/proyectos/ambientalia"><b>Asistente Ambientalia</b></a> · IA en webchat
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://jlandaeta.dev/es/proyectos/asistente-greensoft"><img src="./assets/proyectos/greensoft.jpg" alt="Respuesta del asistente de GreenSoft en su sitio web" width="100%" /></a><br />
+      <a href="https://jlandaeta.dev/es/proyectos/asistente-greensoft"><b>Asistente GreenSoft</b></a> · IA en webchat
     </td>
   </tr>
   <tr>
